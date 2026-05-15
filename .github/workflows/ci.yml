@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          activate-environment: paraview-training
+          environment-file: environment.yml
+          python-version: "3.11"
+          auto-update-conda: true
+
+      - name: Ruff
+        shell: bash -l {0}
+        run: ruff check examples scripts
+
+  pipeline:
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and run in Docker
+        run: |
+          docker build -t paraview-training:ci .
+          mkdir -p outputs
+          docker run --rm \
+            -v "${{ github.workspace }}/outputs:/workspace/outputs" \
+            paraview-training:ci make all
+
+      - name: Upload visualization artifacts
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paraview-outputs
+          path: |
+            outputs/**/*.png
+            outputs/**/frames.txt
+          if-no-files-found: error

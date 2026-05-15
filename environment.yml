@@ -1,0 +1,9 @@
+name: paraview-training
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - paraview=5.12.*
+  - numpy>=1.26
+  - vtk>=9.3
+  - ruff>=0.4

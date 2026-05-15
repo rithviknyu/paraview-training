@@ -1,0 +1,36 @@
+# Generated artifacts
+outputs/*
+!outputs/.gitkeep
+*.pvd
+*.vtu
+*.vti
+*.vtp
+*.vts
+!data/.gitkeep
+
+# ParaView GUI state (local experiments)
+.states/*.pvsm
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Conda
+.conda/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.cursor/
+*.swp
+
+# Logs
+*.log

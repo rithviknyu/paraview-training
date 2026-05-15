@@ -1,0 +1,14 @@
+[project]
+name = "paraview-training"
+version = "1.0.0"
+description = "Production-grade ParaView batch pipelines for scientific visualization"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["examples", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
