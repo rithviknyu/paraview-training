@@ -116,6 +116,4 @@ MIT — see [LICENSE](LICENSE).
 
 ## Author
 
-**Your Name** — [LinkedIn](https://linkedin.com/in/yourprofile) · [Email](mailto:you@example.com)
-
-_Update the author block before publishing._
+**Rithvik Peeriga**

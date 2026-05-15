@@ -4,6 +4,7 @@ version = "1.0.0"
 description = "Production-grade ParaView batch pipelines for scientific visualization"
 readme = "README.md"
 requires-python = ">=3.11"
+authors = [{ name = "Rithvik Peeriga" }]
 
 [tool.ruff]
 line-length = 100
